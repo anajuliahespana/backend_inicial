@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Aula 01 - Consumindo o Back-End PHP</title>
+</head>
+<body>
+    <h1>Teste de Back-End</h1>
+    <p id="resultado">Carregando...</p>
+    <p id="status">Status:</p>
+    <script>
+        fetch("http://localhost:8000")
+            .then(resposta => resposta.json())
+            .then(dados => {
+                document.getElementById("resultado").innerText = dados.mensagem;
+                document.getElementById("status").innerText = "Status: " + dados.status;
+            })
+            .catch(erro => {
+                document.getElementById("resultado").innerText = "Erro ao conectar: " + erro;
+            });
+    </script>
+</body>
+</html>
